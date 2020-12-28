@@ -1,0 +1,27 @@
+Linux:
+  image: docker:latest
+  tags:
+    - docker
+  services:
+    - docker:dind
+  parallel:
+    matrix:
+      - IMAGE:
+        - centos-7
+        - centos-8
+        - debian-stable
+        - fedora
+        - opensuse-15.1
+        - opensuse-15.2
+        - ubuntu
+  script:
+    - docker build -t $IMAGE dev/$IMAGE
+
+Windows:
+  image: docker:latest
+  tags:
+    - windows
+  services:
+    - docker:dind
+  script:
+    - docker build -t windows dev/windows
