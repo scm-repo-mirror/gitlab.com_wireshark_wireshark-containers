@@ -15,7 +15,11 @@ Linux:
         - opensuse-15.2
         - ubuntu
   script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE dev/$IMAGE
+    # Before push we need to tag with full path
+    - docker tag $IMAGE $CI_REGISTRY/$CI_PROJECT_PATH/$IMAGE:latest
+    - docker push $CI_REGISTRY/$CI_PROJECT_PATH/$IMAGE:latest
 
 Windows:
   image: docker:latest
