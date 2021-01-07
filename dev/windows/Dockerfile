@@ -9,6 +9,14 @@ LABEL Description="Windows Server Core development environment for Wireshark"
 
 USER ContainerAdministrator
 
+# COMMENT PENDING
+RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
+    Get-Command
+RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
+    Get-Command -Module Defender
+RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
+    Set-MpPreference -disablerealtimemonitoring $true
+
 # Disable crash dialog for release-mode runtimes
 RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v Disabled /t REG_DWORD /d 1 /f
 RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v DontShowUI /t REG_DWORD /d 1 /f
