@@ -1,0 +1,31 @@
+# Linux:
+#   image: docker:latest
+#   tags:
+#     - docker
+#   services:
+#     - docker:dind
+#   parallel:
+#     matrix:
+#       - IMAGE:
+#         - centos-7
+#         - centos-8
+#         - debian-stable
+#         - fedora
+#         - opensuse-15.1
+#         - opensuse-15.2
+#         - ubuntu
+#   script:
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#     - docker build -t $IMAGE dev/$IMAGE
+#     # Before push we need to tag with full path
+#     - docker tag $IMAGE $CI_REGISTRY/$CI_PROJECT_PATH/$IMAGE:latest
+#     - docker push $CI_REGISTRY/$CI_PROJECT_PATH/$IMAGE:latest
+
+Windows:
+  image: docker:latest
+  tags:
+    - windows
+  services:
+    - docker:dind
+  script:
+    - docker build -t windows dev/windows
