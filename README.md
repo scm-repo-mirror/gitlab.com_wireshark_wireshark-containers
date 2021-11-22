@@ -6,6 +6,11 @@ See the READMEs in each [subdirectory of this repository](https://gitlab.com/wir
 
 The images under [dev](https://gitlab.com/wireshark/wireshark-containers/-/tree/master/dev) are used for [CI in the main repository](https://gitlab.com/wireshark/wireshark/-/blob/master/.gitlab-ci.yml).
 
+# Registry
+
+Images are available at https://gitlab.com/wireshark/wireshark-containers/container_registry.
+You can access the latest version of each image using the “latest” tag or past versions using a quarter tag such as “2021-Q4”.
+
 # Contributing
 
 Please submit patches to
