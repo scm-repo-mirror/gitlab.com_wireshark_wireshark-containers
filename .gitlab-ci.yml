@@ -6,12 +6,11 @@
   script:
     - cd dev/${CI_JOB_NAME%-dev}
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $CI_REGISTRY_IMAGE/$CI_JOB_NAME:latest .
-    - docker push $CI_REGISTRY_IMAGE/$CI_JOB_NAME:latest
     - export YYYYQQ="$(date +%Y-Q)$(( ($(date +%-m) - 1) / 3 + 1 ))"
     - echo "Current quarter tag is $YYYYQQ"
     - docker build -t $CI_REGISTRY_IMAGE/$CI_JOB_NAME:$YYYYQQ .
-    - docker push $CI_REGISTRY_IMAGE/$CI_JOB_NAME:$YYYYQQ
+    - docker tag $CI_REGISTRY_IMAGE/$CI_JOB_NAME:$YYYYQQ $CI_REGISTRY_IMAGE/$CI_JOB_NAME:latest
+    - docker push $CI_REGISTRY_IMAGE/$CI_JOB_NAME
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "dev"'
       when: always
