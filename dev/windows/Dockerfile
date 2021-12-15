@@ -15,7 +15,7 @@ RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v DontSho
 
 # Install Chocolatey.
 RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
-    $Env:chocolateyVersion = '0.10.15' ; `
+    $Env:chocolateyVersion = '0.11.3' ; `
     $Env:chocolateyUseWindowsCompression = 'false' ; `
     "[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
 
@@ -55,17 +55,19 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
 RUN "%TEMP%\vs_community.exe"  --quiet --wait --norestart --noUpdateInstaller `
     --add Microsoft.VisualStudio.Workload.NativeDesktop `
     --add Microsoft.VisualStudio.Workload.VCTools `
-    --add Microsoft.VisualStudio.Component.Windows10SDK.18362 `
+    --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
     --add Microsoft.VisualStudio.Component.VC.Redist.MSM
 
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
-#    choco install -y asciidoctorj xsltproc docbook-bundle && `
-RUN choco install -y python3 && `
+#    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
+#    choco install -y cmake --version 3.19.8 && `
+RUN `
+    choco install -y python3 && `
     choco install -y strawberryperl && `
     choco install -y git && `
-    choco install -y cmake --version 3.19.8 && `
+    choco install -y cmake && `
     choco install -y winflexbison3 && `
     choco install -y 7zip && `
     setx /M PATH "%PATH%;C:\Program Files\CMake\bin" && `
