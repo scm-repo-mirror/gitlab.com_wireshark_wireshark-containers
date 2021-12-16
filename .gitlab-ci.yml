@@ -32,10 +32,7 @@
     - docker tag ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}:$YYYYQQ ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}:latest
     - docker push ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "dev"'
-      when: always
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-      when: manual
+    - when: manual
 
 centos-7-dev:
   extends: .build-linux-dev
