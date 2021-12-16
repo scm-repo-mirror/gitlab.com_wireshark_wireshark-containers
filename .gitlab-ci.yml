@@ -17,6 +17,26 @@
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
 
+.build-windows-dev:
+  tags:
+  - shared-windows
+  - windows
+  - windows-1809
+  stage: build
+  script:
+    - cd dev/windows
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - $YYYYQQ = (Get-Date -Format "yyyy") + "-Q" + [math]::Ceiling((Get-Date).Month / 3)
+    - Write-Host "Current quarter tag is $YYYYQQ"
+    - docker build -t $CI_REGISTRY_IMAGE/$CI_JOB_NAME:$YYYYQQ .
+    - docker tag $CI_REGISTRY_IMAGE/$CI_JOB_NAME:$YYYYQQ $CI_REGISTRY_IMAGE/$CI_JOB_NAME:latest
+    - docker push $CI_REGISTRY_IMAGE/$CI_JOB_NAME
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "dev"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
+
 centos-7-dev:
   extends: .build-linux-dev
 
@@ -38,4 +58,5 @@ opensuse-15.1-dev:
 ubuntu-dev:
   extends: .build-linux-dev
 
-# XXX windows?
+windows-dev:
+  extends: .build-windows-dev

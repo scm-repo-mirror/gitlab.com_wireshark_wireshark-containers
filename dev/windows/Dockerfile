@@ -57,17 +57,17 @@ RUN "%TEMP%\vs_community.exe"  --quiet --wait --norestart --noUpdateInstaller `
     --add Microsoft.VisualStudio.Workload.VCTools `
     --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+    --add Microsoft.VisualStudio.Component.VC.CMake.Project `
     --add Microsoft.VisualStudio.Component.VC.Redist.MSM
 
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
 #    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
-#    choco install -y cmake --version 3.19.8 && `
+#    choco install -y cmake && `
 RUN `
     choco install -y python3 && `
     choco install -y strawberryperl && `
     choco install -y git && `
-    choco install -y cmake && `
     choco install -y winflexbison3 && `
     choco install -y 7zip && `
     setx /M PATH "%PATH%;C:\Program Files\CMake\bin" && `
