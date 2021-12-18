@@ -63,8 +63,8 @@ RUN "%TEMP%\vs_community.exe"  --quiet --wait --norestart --noUpdateInstaller `
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
 #    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
-#    choco install -y cmake && `
 RUN `
+    choco install -y cmake && `
     choco install -y python3 && `
     choco install -y strawberryperl && `
     choco install -y git && `
