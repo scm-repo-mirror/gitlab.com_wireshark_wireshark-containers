@@ -10,7 +10,8 @@
     - echo "Current quarter tag is $YYYYQQ"
     - docker build --pull --no-cache --tag ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}:$YYYYQQ .
     - docker tag ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}:$YYYYQQ ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}:latest
-    - docker push ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}
+    - docker image ls
+    - docker push --all-tags ${CI_REGISTRY_IMAGE}/${CI_JOB_NAME}
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "dev"'
       when: always
