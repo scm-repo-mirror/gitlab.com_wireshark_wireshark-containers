@@ -6,8 +6,8 @@ Wireshark builds on Fedora.
 This image is used by the “rpm-fedora” job in Wireshark's GitLab Pipelines:
 https://gitlab.com/wireshark/wireshark/pipelines.
 
-You can use it via Docker Hub at
-https://hub.docker.com/r/wireshark/wireshark-fedora-dev.
+You can use it via GitLab at
+https://gitlab.com/wireshark/wireshark-containers/container_registry.
 
 # Contributing
 
