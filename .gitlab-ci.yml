@@ -47,10 +47,13 @@ debian-stable-dev:
 fedora-dev:
   extends: .build-linux-dev
 
+opensuse-15.1-dev:
+  extends: .build-linux-dev
+
 opensuse-15.2-dev:
   extends: .build-linux-dev
 
-opensuse-15.1-dev:
+opensuse-15.3-dev:
   extends: .build-linux-dev
 
 rockylinux-8-dev:
