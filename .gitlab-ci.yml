@@ -38,19 +38,10 @@
 centos-7-dev:
   extends: .build-linux-dev
 
-centos-8-dev:
-  extends: .build-linux-dev
-
 debian-stable-dev:
   extends: .build-linux-dev
 
 fedora-dev:
-  extends: .build-linux-dev
-
-opensuse-15.1-dev:
-  extends: .build-linux-dev
-
-opensuse-15.2-dev:
   extends: .build-linux-dev
 
 opensuse-15.3-dev:
