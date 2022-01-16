@@ -4,14 +4,15 @@
 # --volume c:\qt:c:\qt:ro
 
 # Modified from https://code.qt.io/cgit/qbs/qbs.git/plain/docker/windowsservercore/Dockerfile
-FROM mcr.microsoft.com/windows/servercore:1809
+FROM mcr.microsoft.com/windows/servercore:ltsc2019
+# FROM mcr.microsoft.com/dotnet/framework/sdk:4.8-windowsservercore-ltsc2019
 LABEL Description="Windows Server Core development environment for Wireshark"
 
 USER ContainerAdministrator
 
 # Disable crash dialog for release-mode runtimes
-RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v Disabled /t REG_DWORD /d 1 /f
-RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v DontShowUI /t REG_DWORD /d 1 /f
+RUN reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v Disabled /t REG_DWORD /d 1 /f `
+    && reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v DontShowUI /t REG_DWORD /d 1 /f
 
 # Install Chocolatey.
 RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
@@ -19,46 +20,37 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
     $Env:chocolateyUseWindowsCompression = 'false' ; `
     "[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
 
-# Install Visual C++ by hand, since Chocolatey's dotnetfx package is problematic.
+# VS component list:
+# https://docs.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-build-tools
+
+# We have to install Visual C++ 2019 by hand in a container.
 # https://stackoverflow.com/a/62953087/82195
 RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
     Invoke-WebRequest "https://aka.ms/vs/16/release/vs_community.exe" `
-    -OutFile "%TEMP%\vs_community.exe" -UseBasicParsing
-
-# VS component list:
-# https://docs.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-build-tools
-# The PD builder has:
-# {
-#   "version": "1.0",
-#   "components": [
-#     "Microsoft.VisualStudio.Component.CoreEditor",
-#     "Microsoft.VisualStudio.Workload.CoreEditor",
-#     "Microsoft.VisualStudio.Component.Roslyn.Compiler",
-#     "Microsoft.Component.MSBuild",
-#     "Microsoft.VisualStudio.Component.TextTemplating",
-#     "Microsoft.VisualStudio.Component.IntelliCode",
-#     "Microsoft.VisualStudio.Component.VC.CoreIde",
-#     "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
-#     "Microsoft.VisualStudio.Component.Graphics.Tools",
-#     "Microsoft.VisualStudio.Component.VC.DiagnosticTools",
-#     "Microsoft.VisualStudio.Component.Windows10SDK.18362",
-#     "Microsoft.VisualStudio.Component.Debugger.JustInTime",
-#     "Microsoft.VisualStudio.Component.VC.Redist.14.Latest",
-#     "Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core",
-#     "Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions.CMake",
-#     "Microsoft.VisualStudio.Component.VC.CMake.Project",
-#     "Microsoft.VisualStudio.Component.VC.ATL",
-#     "Microsoft.VisualStudio.Workload.NativeDesktop",
-#     "Microsoft.VisualStudio.Component.VC.Redist.MSM"
-#   ]
-# }
-RUN "%TEMP%\vs_community.exe"  --quiet --wait --norestart --noUpdateInstaller `
+    -OutFile "%TEMP%\vs2019_community.exe" -UseBasicParsing `
+    `
+    # --add Microsoft.VisualStudio.Component.VC.CMake.Project `
+    # --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
+    && "%TEMP%\vs2019_community.exe" --quiet --wait --norestart --noUpdateInstaller `
     --add Microsoft.VisualStudio.Workload.NativeDesktop `
     --add Microsoft.VisualStudio.Workload.VCTools `
-    --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
-    --add Microsoft.VisualStudio.Component.VC.CMake.Project `
     --add Microsoft.VisualStudio.Component.VC.Redist.MSM
+
+# Install Visual C++ 2022 by hand.
+# https://docs.microsoft.com/en-us/visualstudio/install/build-tools-container?view=vs-2022
+RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
+    Invoke-WebRequest "https://aka.ms/vs/17/release/vs_community.exe" `
+    -OutFile "%TEMP%\vs2022_community.exe" -UseBasicParsing `
+    `
+    # --add Microsoft.VisualStudio.Component.VC.CMake.Project `
+    && ("%TEMP%\vs2022_community.exe" --quiet --wait --norestart --noUpdateInstaller `
+    --add Microsoft.VisualStudio.Workload.NativeDesktop.Core `
+    --add Microsoft.VisualStudio.Workload.VCTools `
+    --add Microsoft.VisualStudio.Component.Windows11SDK.22000 `
+    --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+    --add Microsoft.VisualStudio.Component.VC.Redist.MSM `
+    || IF "%ERRORLEVEL%"=="3010" EXIT 0)
 
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
