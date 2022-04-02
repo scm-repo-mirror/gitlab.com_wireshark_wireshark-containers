@@ -22,7 +22,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-deb-deps --install-test-deps \
 		awscli \
 		build-essential \
-		ccache \
 		clang-14 \
 		clang-12 \
 		clang-10 \
