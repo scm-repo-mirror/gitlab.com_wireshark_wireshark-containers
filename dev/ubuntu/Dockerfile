@@ -23,7 +23,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	awscli \
 	build-essential \
 	clang-14 \
-	clang-12 \
 	clang-10 \
 	clang-tools-14 \
 	clang-tools-12 \
