@@ -38,7 +38,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	lintian \
 	locales \
 	omniidl \
-	python-pygments \
+	python3-pygments \
 	python3-pytest-xdist \
 	shellcheck \
 	sloccount \
