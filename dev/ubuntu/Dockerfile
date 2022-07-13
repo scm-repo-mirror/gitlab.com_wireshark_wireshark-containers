@@ -1,7 +1,7 @@
 # To do:
 # - Remove unversioned clang-tools.
 
-FROM ubuntu:22.04
+FROM ubuntu:20.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.4/tools/debian-setup.sh /debian-setup-3.4.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
