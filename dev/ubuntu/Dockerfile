@@ -1,6 +1,11 @@
 # To do:
 # - Remove unversioned clang-tools.
 
+# XXX Before upgrading to 22.04 / Jammy, make sure Valgrind can handle
+# DWARF5.
+# https://gitlab.com/wireshark/wireshark/-/issues/18191
+# https://bugs.kde.org/show_bug.cgi?id=452758
+
 FROM ubuntu:20.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.4/tools/debian-setup.sh /debian-setup-3.4.sh
