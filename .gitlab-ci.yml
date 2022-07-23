@@ -50,6 +50,9 @@ opensuse-15.3-dev:
 rockylinux-8-dev:
   extends: .build-linux-dev
 
+rockylinux-9-dev:
+  extends: .build-linux-dev
+
 ubuntu-dev:
   extends: .build-linux-dev
 
