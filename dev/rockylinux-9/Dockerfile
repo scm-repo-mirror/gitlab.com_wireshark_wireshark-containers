@@ -1,6 +1,7 @@
 FROM rockylinux/rockylinux:9
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/rpm-setup.sh /rpm-setup-master.sh
-# PowerTools is the CentOS name for CodeReady, where -devel packages live
+# Repositories are listed at https://wiki.rockylinux.org/rocky/repo/.
+# CRB is "Code Ready Builder", where -devel packages live
 # Devel is a CentOS repository with some extra -devel packages not (yet?) in RHEL
 ENV COMMON_YUM_ARGS="--assumeyes --setopt=install_weak_deps=False"
 RUN chmod -v +x rpm-setup*.sh \
@@ -8,7 +9,7 @@ RUN chmod -v +x rpm-setup*.sh \
 	&& dnf upgrade -y \
 	&& dnf -y install dnf-plugins-core \
 	&& dnf repolist all \
-	&& dnf config-manager --enable powertools \
+	&& dnf config-manager --enable crb \
 	&& dnf config-manager --enable devel \
 	&& ./rpm-setup-master.sh ${COMMON_YUM_ARGS} --install-optional --install-rpm-deps \
 		ccache \
