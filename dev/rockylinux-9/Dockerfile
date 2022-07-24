@@ -16,6 +16,6 @@ RUN chmod -v +x rpm-setup*.sh \
 		rpm-build \
 		ruby \
 		rubygems \
-	&& /usr/bin/gem install asciidoctor -v 2.0.17 -no-ri -no-rdoc \
+	&& /usr/bin/gem install asciidoctor -v 2.0.17 --no-document \
 	&& rpm -qa --queryformat '%10{size}\t%-25{name}\n' | sort -rn | head -n 50 \
 	&& dnf clean all
