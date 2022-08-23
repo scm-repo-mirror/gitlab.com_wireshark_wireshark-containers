@@ -50,6 +50,7 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
     --add Microsoft.VisualStudio.Component.Windows11SDK.22000 `
     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
     --add Microsoft.VisualStudio.Component.VC.Redist.MSM `
+    --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre `
     || IF "%ERRORLEVEL%"=="3010" EXIT 0)
 
 # Install various packages.
