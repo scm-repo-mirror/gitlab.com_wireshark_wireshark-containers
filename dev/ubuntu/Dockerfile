@@ -18,7 +18,8 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get update \
 	&& apt-get upgrade --yes \
 	&& ./debian-setup-3.4.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps \
-	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-deb-deps --install-test-deps \
+	# TODO: Remove --install-qt{5,6}-deps (after debian package is updated to support Qt6)
+	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-deb-deps --install-test-deps --install-qt5-deps --install-qt6-deps \
 	awscli \
 	build-essential \
 	clang-14 \
