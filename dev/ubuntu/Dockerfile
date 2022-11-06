@@ -3,7 +3,6 @@
 
 FROM ubuntu:22.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
-ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.4/tools/debian-setup.sh /debian-setup-3.4.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 # NOTE: Ensure that we provide clang-[xy] versions used in .gitlab-ci.yml in each active Wireshark branch.
 RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
@@ -17,7 +16,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-14 main" > /etc/apt/sources.list.d/clang-14.list \
 	&& apt-get update \
 	&& apt-get upgrade --yes \
-	&& ./debian-setup-3.4.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	awscli \
 	build-essential \
