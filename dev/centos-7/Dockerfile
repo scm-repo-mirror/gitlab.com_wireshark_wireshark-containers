@@ -1,5 +1,5 @@
 FROM centos:7
-# This is used in the release-3.6 branch.
+# This is used in the release-3.6 branch but not 4.0 or later.
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.6/tools/rpm-setup.sh /rpm-setup-3.6.sh
 ENV COMMON_YUM_ARGS="--assumeyes --setopt=install_weak_deps=False"
 RUN chmod -v +x rpm-setup*.sh \
