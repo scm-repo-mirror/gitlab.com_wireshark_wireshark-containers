@@ -13,16 +13,16 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
 	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | gpg --dearmor - > /usr/share/keyrings/llvm-keyring.gpg \
 	&& echo "deb [signed-by=/usr/share/keyrings/llvm-keyring.gpg] http://apt.llvm.org/jammy/ llvm-toolchain-jammy-15 main" > /etc/apt/sources.list.d/clang-15.list \
-	&& echo "deb [signed-by=/usr/share/keyrings/llvm-keyring.gpg] http://apt.llvm.org/jammy/ llvm-toolchain-jammy-14 main" > /etc/apt/sources.list.d/clang-14.list \
+	&& print "export CLANG_VERSION=15\n" > /clang-latest.env \
+	&& print "export CC=clang-15\n"     >> /clang-latest.env \
+	&& print "export CXX=clang++-15\n"  >> /clang-latest.env \
 	&& apt-get update \
 	&& apt-get upgrade --yes \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	awscli \
 	build-essential \
 	clang-15 \
-	clang-14 \
 	clang-tools-15 \
-	clang-tools-14 \
 	colorized-logs \
 	cppcheck \
 	doxygen \
