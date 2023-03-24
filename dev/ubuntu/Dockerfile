@@ -11,7 +11,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& chmod -v +x debian-setup*.sh \
 	&& apt-get update \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
-	&& wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
+	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
 	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-15 main" > /etc/apt/sources.list.d/clang-15.list \
 	&& printf "export CLANG_VERSION=15\n" > /clang-latest.env \
 	&& printf "export CC=clang-15\n"     >> /clang-latest.env \
