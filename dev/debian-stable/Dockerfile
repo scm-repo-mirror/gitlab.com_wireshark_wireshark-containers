@@ -8,6 +8,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get update \
 	&& apt-get install build-essential ${COMMON_APT_GET_ARGS} \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps \
+		awscli \
 		dpkg-dev \
 		omniidl \
 		snacc \
