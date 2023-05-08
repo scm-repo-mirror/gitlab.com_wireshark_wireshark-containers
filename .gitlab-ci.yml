@@ -59,5 +59,6 @@ rockylinux-9-dev:
 ubuntu-dev:
   extends: .build-linux-dev
 
-windows-dev:
-  extends: .build-windows-dev
+# Doesn't currently work.
+# windows-dev:
+#   extends: .build-windows-dev
