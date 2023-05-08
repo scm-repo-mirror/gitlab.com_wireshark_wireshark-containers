@@ -67,6 +67,10 @@ RUN `
     setx /M PATH "%PATH%;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin" && `
     setx /M PATH "%PATH%;C:\Program Files\Git\cmd"
 
+# Install python modules
+RUN
+    pip3 install pytest pytest-xdist
+
 # clcache for speeding up MSVC builds
 # ENV CLCACHE_DIR="C:/.ccache"
 
