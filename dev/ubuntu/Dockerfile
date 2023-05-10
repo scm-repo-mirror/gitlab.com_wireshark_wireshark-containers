@@ -23,7 +23,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	build-essential \
 	clang-15 \
 	clang-tools-15 \
-        libclang-rt-15-dev \
+	libclang-rt-15-dev \
 	colorized-logs \
 	cppcheck \
 	doxygen \
@@ -35,7 +35,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	locales \
 	omniidl \
 	python3-pygments \
-	python3-pytest-xdist \
 	shellcheck \
 	sloccount \
 	snacc \
