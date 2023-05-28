@@ -44,6 +44,9 @@ debian-stable-dev:
 fedora-dev:
   extends: .build-linux-dev
 
+mingw-dev:
+  extends: .build-linux-dev
+
 opensuse-15.3-dev:
   extends: .build-linux-dev
 
