@@ -57,7 +57,9 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
 # XXX AsciidoctrJ requires a jre.
 #    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
 RUN `
+    choco install -y ccache && `
     choco install -y cmake && `
+    choco install -y ninja && `
     choco install -y python3 && `
     choco install -y strawberryperl && `
     choco install -y git && `
