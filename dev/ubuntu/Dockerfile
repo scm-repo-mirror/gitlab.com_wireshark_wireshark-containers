@@ -14,7 +14,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
 	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
 	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-16 main" > /etc/apt/sources.list.d/clang-16.list \
-	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-15 main" > /etc/apt/sources.list.d/clang-15.list \
 	&& printf "export CLANG_VERSION=16\n" > /clang-latest.env \
 	&& printf "export CC=clang-16\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-16\n"  >> /clang-latest.env \
@@ -39,8 +38,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	sloccount \
 	snacc \
 	zip \
-	&& apt-get install clang-15 clang-tools-15 ${COMMON_APT_GET_ARGS} \
-	&& apt-get -f install libclang-rt-15-dev -o DPkg::options::="--force-overwrite" ${COMMON_APT_GET_ARGS} \
 	&& locale-gen en_US.UTF-8 \
 	&& dpkg-query -Wf '${Installed-Size}\t${Package}\n' | sort -rn | head -n 50 \
 	&& rm -rf /var/lib/apt/lists/ \
