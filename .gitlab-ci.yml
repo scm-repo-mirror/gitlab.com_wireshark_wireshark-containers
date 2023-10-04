@@ -47,9 +47,6 @@ fedora-dev:
 mingw-dev:
   extends: .build-linux-dev
 
-opensuse-15.3-dev:
-  extends: .build-linux-dev
-
 opensuse-15.4-dev:
   extends: .build-linux-dev
 
