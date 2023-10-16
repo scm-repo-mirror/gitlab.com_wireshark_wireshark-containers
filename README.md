@@ -2,7 +2,7 @@
 
 This repository contains various Docker images related to [Wireshark](https://www.wireshark.org).
 They are automatically updated each Sunday.
-Core developers can update images by re-running individual jobs or by manually running the entire pipeline.
+Core developers can update images by re-running individual jobs or by [manually running the entire pipeline](https://docs.gitlab.com/ee/ci/pipelines/#run-a-pipeline-manually).
 
 See the READMEs in each [subdirectory of this repository](https://gitlab.com/wireshark/wireshark-containers/-/tree/master) for information about each image.
 
