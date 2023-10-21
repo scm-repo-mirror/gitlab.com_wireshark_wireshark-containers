@@ -25,17 +25,17 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
 
 # We have to install Visual C++ 2019 by hand in a container.
 # https://stackoverflow.com/a/62953087/82195
-RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
-    Invoke-WebRequest "https://aka.ms/vs/16/release/vs_community.exe" `
-    -OutFile "%TEMP%\vs2019_community.exe" -UseBasicParsing `
-    `
-    # --add Microsoft.VisualStudio.Component.VC.CMake.Project `
-    # --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
-    && "%TEMP%\vs2019_community.exe" --quiet --wait --norestart --noUpdateInstaller `
-    --add Microsoft.VisualStudio.Workload.NativeDesktop `
-    --add Microsoft.VisualStudio.Workload.VCTools `
-    --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
-    --add Microsoft.VisualStudio.Component.VC.Redist.MSM
+# RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
+#     Invoke-WebRequest "https://aka.ms/vs/16/release/vs_community.exe" `
+#     -OutFile "%TEMP%\vs2019_community.exe" -UseBasicParsing `
+#     `
+#     # --add Microsoft.VisualStudio.Component.VC.CMake.Project `
+#     # --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
+#     && "%TEMP%\vs2019_community.exe" --quiet --wait --norestart --noUpdateInstaller `
+#     --add Microsoft.VisualStudio.Workload.NativeDesktop `
+#     --add Microsoft.VisualStudio.Workload.VCTools `
+#     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+#     --add Microsoft.VisualStudio.Component.VC.Redist.MSM
 
 # Install Visual C++ 2022 by hand.
 # https://docs.microsoft.com/en-us/visualstudio/install/build-tools-container?view=vs-2022
@@ -47,10 +47,13 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
     && ("%TEMP%\vs2022_community.exe" --quiet --wait --norestart --noUpdateInstaller `
     --add Microsoft.VisualStudio.Workload.NativeDesktop.Core `
     --add Microsoft.VisualStudio.Workload.VCTools `
-    --add Microsoft.VisualStudio.Component.Windows11SDK.22000 `
+    --add Microsoft.VisualStudio.Component.Windows11SDK.22621 `
     --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
-    --add Microsoft.VisualStudio.Component.VC.Redist.MSM `
     --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre `
+    --add Microsoft.VisualStudio.Component.VC.Tools.ARM64 `
+    --add Microsoft.VisualStudio.Component.VC.Runtimes.ARM64.Spectre `
+    --add Microsoft.VisualStudio.Component.VC.Redist.MSM `
+    --add Microsoft.VisualStudio.Component.VC.Redist.14.Latest `
     || IF "%ERRORLEVEL%"=="3010" EXIT 0)
 
 # Install various packages.
