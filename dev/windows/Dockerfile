@@ -59,21 +59,19 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
 #    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
+# Python 3.12 doesn't appear to work with the 3.6 and 4.0 branches.
 RUN `
     choco install -y ccache && `
     choco install -y cmake && `
     choco install -y ninja && `
-    choco install -y python3 && `
+    choco install -y python3 --version=3.11.6 && `
     choco install -y strawberryperl && `
     choco install -y git && `
     choco install -y winflexbison3 && `
     choco install -y 7zip && `
     setx /M PATH "%PATH%;C:\Program Files\CMake\bin" && `
     setx /M PATH "%PATH%;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin" && `
-    setx /M PATH "%PATH%;C:\Program Files\Git\cmd"
-
-# Install python modules
-RUN `
+    setx /M PATH "%PATH%;C:\Program Files\Git\cmd" && `
     py -m pip install pytest pytest-xdist
 
 # clcache for speeding up MSVC builds
