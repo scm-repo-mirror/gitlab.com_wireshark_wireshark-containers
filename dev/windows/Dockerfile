@@ -58,13 +58,12 @@ RUN powershell -NoProfile -ExecutionPolicy Bypass -Command `
 
 # Install various packages.
 # XXX AsciidoctrJ requires a jre.
-#    choco install -y corretto11jdk asciidoctorj xsltproc docbook-bundle && `
-# Python 3.12 doesn't appear to work with the 3.6 and 4.0 branches.
+#    choco install -y ccache && `
 RUN `
-    choco install -y ccache && `
     choco install -y cmake && `
+    choco install -y microsoft-openjdk asciidoctorj xsltproc docbook-bundle && `
     choco install -y ninja && `
-    choco install -y python3 --version=3.11.6 && `
+    choco install -y python3 && `
     choco install -y strawberryperl && `
     choco install -y git && `
     choco install -y winflexbison3 && `
