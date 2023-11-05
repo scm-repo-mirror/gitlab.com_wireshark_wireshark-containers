@@ -14,7 +14,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& printf "export CLANG_VERSION=16\n" > /clang-latest.env \
 	&& printf "export CC=clang-16\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-16\n"  >> /clang-latest.env \
-	&& apt-get update \
+	&& (cd /tmp ; curl -JLO https://gitlab.com/gitlab-org/cli/-/releases/v1.34.0/downloads/glab_1.34.0_Linux_x86_64.deb ; dpkg --install /tmp/glab_1.34.0_Linux_x86_64.deb ) \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	awscli \
 	clang-16 \
