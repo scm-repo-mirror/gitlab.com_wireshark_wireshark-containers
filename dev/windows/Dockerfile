@@ -4,7 +4,7 @@
 # --volume c:\qt:c:\qt:ro
 
 # Modified from https://code.qt.io/cgit/qbs/qbs.git/plain/docker/windowsservercore/Dockerfile
-FROM mcr.microsoft.com/windows/servercore:ltsc2019
+FROM mcr.microsoft.com/windows/servercore:ltsc2022-amd64
 # FROM mcr.microsoft.com/dotnet/framework/sdk:4.8-windowsservercore-ltsc2019
 LABEL Description="Windows Server Core development environment for Wireshark"
 
