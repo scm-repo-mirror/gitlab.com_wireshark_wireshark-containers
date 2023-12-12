@@ -11,6 +11,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
 	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
 	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-16 main" > /etc/apt/sources.list.d/clang-16.list \
+	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-17 main" > /etc/apt/sources.list.d/clang-17.list \
 	&& printf "export CLANG_VERSION=16\n" > /clang-latest.env \
 	&& printf "export CC=clang-16\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-16\n"  >> /clang-latest.env \
@@ -19,6 +20,9 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	clang-16 \
 	clang-tools-16 \
 	libclang-rt-16-dev \
+	clang-17 \
+	clang-tools-17 \
+	libclang-rt-17-dev \
 	colorized-logs \
 	cppcheck \
 	doxygen \
