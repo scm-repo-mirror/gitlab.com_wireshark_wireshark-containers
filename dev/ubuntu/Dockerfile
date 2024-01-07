@@ -17,6 +17,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	awscli \
 	clang-17 \
+	clang-tidy-17 \
 	clang-tools-17 \
 	libclang-rt-17-dev \
 	colorized-logs \
