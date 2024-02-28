@@ -5,10 +5,9 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& echo "force-unsafe-io" > /etc/dpkg/dpkg.cfg.d/unsafe-io \
 	&& printf "tzdata tzdata/Areas select Etc\ntzdata tzdata/Zones/Etc select UTC" | debconf-set-selections \
 	&& chmod -v +x debian-setup*.sh \
-	&& printf "deb http://deb.debian.org/debian bookworm-backports main contrib non-free\n" >> /etc/apt/sources.list \
 	&& apt-get update \
 	&& apt-get install build-essential ${COMMON_APT_GET_ARGS} \
-	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps --install-qt6-deps \
+	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps \
 		awscli \
 		dpkg-dev \
 		omniidl \
