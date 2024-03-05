@@ -1,5 +1,6 @@
 FROM ubuntu:22.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
+ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.6/tools/debian-setup.sh /debian-setup-3.6.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 # NOTE: Ensure that we provide clang-[xy] versions used in .gitlab-ci.yml in each active Wireshark branch.
 RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
@@ -14,6 +15,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& printf "export CLANG_VERSION=17\n" > /clang-latest.env \
 	&& printf "export CC=clang-17\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-17\n"  >> /clang-latest.env \
+	&& ./debian-setup-3.6.sh ${COMMON_APT_GET_ARGS} \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	awscli \
 	clang-17 \

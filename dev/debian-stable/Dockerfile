@@ -1,5 +1,6 @@
 FROM debian:stable
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
+ADD https://gitlab.com/wireshark/wireshark/-/raw/release-3.6/tools/debian-setup.sh /debian-setup-3.6.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& echo "force-unsafe-io" > /etc/dpkg/dpkg.cfg.d/unsafe-io \
@@ -7,6 +8,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& chmod -v +x debian-setup*.sh \
 	&& apt-get update \
 	&& apt-get install build-essential ${COMMON_APT_GET_ARGS} \
+	&& ./debian-setup-3.6.sh ${COMMON_APT_GET_ARGS} \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-optional --install-test-deps --install-deb-deps \
 		awscli \
 		dpkg-dev \
