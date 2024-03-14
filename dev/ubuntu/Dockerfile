@@ -26,7 +26,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	cppcheck \
 	doxygen \
 	fakeroot \
-	gcc-10 g++-10 \
 	graphviz \
 	jq \
 	lintian \
