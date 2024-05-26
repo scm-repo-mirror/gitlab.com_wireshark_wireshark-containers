@@ -35,9 +35,6 @@
   rules:
     - when: manual
 
-centos-7-dev:
-  extends: .build-linux-dev
-
 debian-stable-dev:
   extends: .build-linux-dev
 
@@ -51,9 +48,6 @@ opensuse-15.4-dev:
   extends: .build-linux-dev
 
 opensuse-15.5-dev:
-  extends: .build-linux-dev
-
-rockylinux-8-dev:
   extends: .build-linux-dev
 
 rockylinux-9-dev:
