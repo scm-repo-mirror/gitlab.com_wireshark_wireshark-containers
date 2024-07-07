@@ -20,4 +20,5 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& echo "$MINIO_MC_SHA256  /usr/local/bin/mc" | shasum --algorithm 256 --check \
 	&& chmod u=rwx,go=rx /usr/local/bin/mc \
 	&& dpkg-query -Wf '${Installed-Size}\t${Package}\n' | sort -rn | head -n 50 \
+	&& rm -rf /usr/lib/python3.*/EXTERNALLY-MANAGED \
 	&& rm -rf /var/lib/apt/lists/
