@@ -1,6 +1,4 @@
-# We can't switch to 24.04 until they ship awscli or we install it ourselves
-# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1064307
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.sh /debian-setup-4.2.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
@@ -22,7 +20,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& printf "export CXX=clang++-$CLANG_VERSION\n"  >> /clang-latest.env \
 	&& ./debian-setup-4.2.sh ${COMMON_APT_GET_ARGS} --install-optional --install-qt5-deps \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
-	awscli \
 	clang-$CLANG_VERSION \
 	clang-tidy-$CLANG_VERSION \
 	clang-tools-$CLANG_VERSION \
