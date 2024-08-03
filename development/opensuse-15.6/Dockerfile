@@ -1,4 +1,4 @@
-FROM opensuse/leap:15.4
+FROM opensuse/leap:15.6
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/rpm-setup.sh /rpm-setup-master.sh
 ENV COMMON_ZYPPER_ARGS="--no-confirm --no-recommends"
 RUN chmod -v +x rpm-setup*.sh \
