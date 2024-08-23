@@ -16,12 +16,18 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
 	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
 	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-$CLANG_VERSION main" > /etc/apt/sources.list.d/clang-$CLANG_VERSION.list \
-	&& printf "export CLANG_VERSION=$CLANG_VERSION\n" > /clang-latest.env \
-	&& printf "export CC=clang-$CLANG_VERSION\n"     >> /clang-latest.env \
-	&& printf "export CXX=clang++-$CLANG_VERSION\n"  >> /clang-latest.env \
-	&& printf "export GCC_VERSION=$GCC_VERSION\n" > /gcc-latest.env \
-	&& printf "export CC=gcc-$GCC_VERSION\n"     >> /gcc-latest.env \
-	&& printf "export CXX=g++-$GCC_VERSION\n"    >> /gcc-latest.env \
+	&& cat > /clang-latest.env <<FIN \
+export CLANG_VERSION=$CLANG_VERSION
+export CC=clang-$CLANG_VERSION
+export CXX=clang++-$CLANG_VERSION
+printf "clang version is $CLANG_VERSION\\n"
+FIN \
+	&& cat > /gcc-latest.env <<FIN \
+export GCC_VERSION=$GCC_VERSION
+export CC=gcc-$GCC_VERSION
+export CXX=g++-$GCC_VERSION
+printf "gcc version is $GCC_VERSION\\n"
+FIN \
 	&& ./debian-setup-4.2.sh ${COMMON_APT_GET_ARGS} --install-optional --install-qt5-deps \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	clang-$CLANG_VERSION \
