@@ -3,6 +3,7 @@ ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /d
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.sh /debian-setup-4.2.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 ENV CLANG_VERSION=18
+ENV GCC_VERSION=14
 ENV MINIO_MC_VERSION=2024-07-03T20-17-25Z
 ENV MINIO_MC_SHA256=3a825efd7af6f455d63c732b923fa0db108585192db875797b71f1dc506644aa
 # NOTE: Ensure that we provide clang-[xy] versions used in .gitlab-ci.yml in each active Wireshark branch.
@@ -18,12 +19,17 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& printf "export CLANG_VERSION=$CLANG_VERSION\n" > /clang-latest.env \
 	&& printf "export CC=clang-$CLANG_VERSION\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-$CLANG_VERSION\n"  >> /clang-latest.env \
+	&& printf "export GCC_VERSION=$GCC_VERSION\n" > /gcc-latest.env \
+	&& printf "export CC=gcc-$GCC_VERSION\n"     >> /gcc-latest.env \
+	&& printf "export CXX=g++-$GCC_VERSION\n"    >> /gcc-latest.env \
 	&& ./debian-setup-4.2.sh ${COMMON_APT_GET_ARGS} --install-optional --install-qt5-deps \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	clang-$CLANG_VERSION \
 	clang-tidy-$CLANG_VERSION \
 	clang-tools-$CLANG_VERSION \
 	libclang-rt-$CLANG_VERSION-dev \
+	gcc-$GCC_VERSION \
+	g++-$GCC_VERSION \
 	colorized-logs \
 	cppcheck \
 	doxygen \
@@ -46,7 +52,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& locale-gen en_US.UTF-8 \
 	&& dpkg-query -Wf '${Installed-Size}\t${Package}\n' | sort -rn | head -n 50 \
 	&& rm -rf /var/lib/apt/lists/ \
-	:
+	&& :
 
 ENV LC_ALL en_US.UTF-8
 ENV LANG en_US.UTF-8
