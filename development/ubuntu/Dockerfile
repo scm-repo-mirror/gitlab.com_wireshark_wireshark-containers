@@ -4,6 +4,7 @@ ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 ENV CLANG_VERSION=18
 ENV GCC_VERSION=14
+ENV GLAB_VERSION=1.46.1
 ENV MINIO_MC_VERSION=2024-07-03T20-17-25Z
 ENV MINIO_MC_SHA256=3a825efd7af6f455d63c732b923fa0db108585192db875797b71f1dc506644aa
 # NOTE: Ensure that we provide clang-[xy] versions used in .gitlab-ci.yml in each active Wireshark branch.
@@ -48,7 +49,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& curl --fail-with-body --location --output /usr/local/bin/mc https://dl.min.io/client/mc/release/linux-amd64/archive/mc.RELEASE.$MINIO_MC_VERSION \
 	&& echo "$MINIO_MC_SHA256  /usr/local/bin/mc" | shasum --algorithm 256 --check \
 	&& chmod u=rwx,go=rx /usr/local/bin/mc \
-	&& (cd /tmp ; curl -JLO https://gitlab.com/gitlab-org/cli/-/releases/v1.34.0/downloads/glab_1.34.0_Linux_x86_64.deb ; dpkg --install /tmp/glab_1.34.0_Linux_x86_64.deb ) \
+	&& (cd /tmp ; curl -JLO https://gitlab.com/gitlab-org/cli/-/releases/v${GLAB_VERSION}/downloads/glab_${GLAB_VERSION}_Linux_x86_64.deb ; dpkg --install /tmp/glab_${GLAB_VERSION}_Linux_x86_64.deb ) \
 	&& locale-gen en_US.UTF-8 \
 	&& dpkg-query -Wf '${Installed-Size}\t${Package}\n' | sort -rn | head -n 50 \
 	&& rm -rf /var/lib/apt/lists/ \
