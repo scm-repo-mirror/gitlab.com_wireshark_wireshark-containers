@@ -15,6 +15,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 		curl \
 		dpkg-dev \
 		omniidl \
+		esnacc \
 		snacc \
 	&& curl --fail-with-body --location --output /usr/local/bin/mc https://dl.min.io/client/mc/release/linux-amd64/archive/mc.RELEASE.$MINIO_MC_VERSION \
 	&& echo "$MINIO_MC_SHA256  /usr/local/bin/mc" | shasum --algorithm 256 --check \

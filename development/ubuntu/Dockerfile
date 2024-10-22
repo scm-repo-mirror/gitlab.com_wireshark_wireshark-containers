@@ -43,6 +43,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	python3-pygments \
 	shellcheck \
 	sloccount \
+	esnacc \
 	snacc \
 	zip \
 	zstd \
