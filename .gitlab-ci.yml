@@ -35,6 +35,9 @@
   rules:
     - when: manual
 
+arch-dev:
+  extends: .build-linux-dev
+
 debian-stable-dev:
   extends: .build-linux-dev
 
