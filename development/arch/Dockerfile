@@ -4,4 +4,4 @@ ENV COMMON_PACMAN_ARGS="--sync --refresh --sysupgrade --needed --noconfirm"
 RUN : \
 	&& chmod -v +x arch-setup*.sh \
 	&& ./arch-setup-master.sh --noconfirm --install-optional --install-test-deps \
-	:
+	&& :
