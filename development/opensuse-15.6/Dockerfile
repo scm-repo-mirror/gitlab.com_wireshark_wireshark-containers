@@ -18,5 +18,6 @@ RUN chmod -v +x rpm-setup*.sh \
 		ccache \
 		gcc$GCC_VERSION \
 		gcc$GCC_VERSION-c++ \
+		zstd \
 	&& rpm -qa --queryformat '%10{size}\t%-25{name}\n' | sort -rn | head -n 50 \
 	&& zypper clean --all
