@@ -64,12 +64,10 @@ RUN `
     choco install -y microsoft-openjdk asciidoctorj xsltproc docbook-bundle && `
     choco install -y ninja && `
     choco install -y python3 && `
-    choco install -y strawberryperl && `
     choco install -y git && `
     choco install -y winflexbison3 && `
     choco install -y 7zip && `
     setx /M PATH "%PATH%;C:\Program Files\CMake\bin" && `
-    setx /M PATH "%PATH%;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin" && `
     setx /M PATH "%PATH%;C:\Program Files\Git\cmd" && `
     py -m pip install pytest pytest-xdist
 
