@@ -11,9 +11,10 @@ RUN chmod -v +x rpm-setup*.sh \
 	&& dnf repolist all \
 	&& dnf config-manager --enable crb \
 	&& dnf config-manager --enable devel \
-	&& dnf ${COMMON_DNF_ARGS} install \
-		https://gitlab.com/geraldcombs/falcosecurity-libs-rpms/-/package_files/179075920/download \
-		https://gitlab.com/geraldcombs/falcosecurity-libs-rpms/-/package_files/179075918/download \
+	&& curl --remote-header-name --location --remote-name https://gitlab.com/geraldcombs/falcosecurity-libs-rpms/-/package_files/179075920/download \
+	&& curl --remote-header-name --location --remote-name https://gitlab.com/geraldcombs/falcosecurity-libs-rpms/-/package_files/179075918/download \
+	&& dnf ${COMMON_DNF_ARGS} install falcosecurity-libs-*.rpm \
+	&& rm falcosecurity-libs-*.rpm \
 	&& ./rpm-setup-master.sh ${COMMON_DNF_ARGS} --install-optional --install-rpm-deps \
 		ccache \
 		rpm-build \
