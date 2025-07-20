@@ -2,7 +2,7 @@ FROM ubuntu:24.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.sh /debian-setup-4.2.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
-ENV CLANG_VERSION=19
+ENV CLANG_VERSION=20
 ENV GCC_VERSION=14
 ENV GLAB_VERSION=1.46.1
 ENV MINIO_MC_VERSION=2024-07-03T20-17-25Z
