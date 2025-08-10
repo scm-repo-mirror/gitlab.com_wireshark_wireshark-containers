@@ -44,7 +44,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	shellcheck \
 	sloccount \
 	esnacc \
-	snacc \
 	xxhash \
 	zip \
 	zstd \
