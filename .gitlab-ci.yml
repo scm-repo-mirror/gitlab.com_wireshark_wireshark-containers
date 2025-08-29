@@ -47,10 +47,10 @@ fedora-dev:
 mingw-dev:
   extends: .build-linux-dev
 
-opensuse-15.5-dev:
+opensuse-15.6-dev:
   extends: .build-linux-dev
 
-opensuse-15.6-dev:
+opensuse-16.0-dev:
   extends: .build-linux-dev
 
 rockylinux-9-dev:

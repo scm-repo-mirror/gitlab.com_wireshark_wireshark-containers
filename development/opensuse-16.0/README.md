@@ -1,9 +1,9 @@
-# Wireshark openSUSE 15.5 Development Image
+# Wireshark openSUSE 16.0 Development Image
 
 Docker base image with various compilers and dependencies pre-installed for
-Wireshark builds on openSUSE 15.5.
+Wireshark builds on openSUSE 16.0.
 
-This image is used by the “rpm-opensuse-15.5” job in Wireshark's GitLab Pipelines:
+This image is used by the “openSUSE 16.0 RPM Package” job in Wireshark's GitLab Pipelines:
 https://gitlab.com/wireshark/wireshark/pipelines.
 
 You can use it via GitLab at
