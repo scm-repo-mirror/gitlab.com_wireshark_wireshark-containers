@@ -2,7 +2,7 @@ FROM ubuntu:24.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
 ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.sh /debian-setup-4.2.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
-ENV CLANG_VERSION=20
+ENV CLANG_VERSION=21
 ENV GCC_VERSION=14
 ENV GLAB_VERSION=1.46.1
 ENV MINIO_MC_VERSION=2024-07-03T20-17-25Z
@@ -16,7 +16,7 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& apt-get upgrade --yes \
 	&& apt-get install build-essential gnupg apt-utils ca-certificates curl ${COMMON_APT_GET_ARGS} \
 	&& curl https://apt.llvm.org/llvm-snapshot.gpg.key 2> /dev/null | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc \
-	&& echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-$CLANG_VERSION main" > /etc/apt/sources.list.d/clang-$CLANG_VERSION.list \
+	&& echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-$CLANG_VERSION main" > /etc/apt/sources.list.d/clang-$CLANG_VERSION.list \
 	&& printf "export CLANG_VERSION=$CLANG_VERSION\n" > /clang-latest.env \
 	&& printf "export CC=clang-$CLANG_VERSION\n"     >> /clang-latest.env \
 	&& printf "export CXX=clang++-$CLANG_VERSION\n"  >> /clang-latest.env \
