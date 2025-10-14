@@ -1,6 +1,5 @@
 FROM ubuntu:24.04
 ADD https://gitlab.com/wireshark/wireshark/-/raw/master/tools/debian-setup.sh /debian-setup-master.sh
-ADD https://gitlab.com/wireshark/wireshark/-/raw/release-4.2/tools/debian-setup.sh /debian-setup-4.2.sh
 ENV COMMON_APT_GET_ARGS="--yes --no-install-recommends"
 ENV CLANG_VERSION=21
 ENV GCC_VERSION=14
@@ -23,7 +22,6 @@ RUN export DEBIAN_FRONTEND="noninteractive" DEBCONF_NONINTERACTIVE_SEEN=true \
 	&& printf "export GCC_VERSION=$GCC_VERSION\n" > /gcc-latest.env \
 	&& printf "export CC=gcc-$GCC_VERSION\n"     >> /gcc-latest.env \
 	&& printf "export CXX=g++-$GCC_VERSION\n"    >> /gcc-latest.env \
-	&& ./debian-setup-4.2.sh ${COMMON_APT_GET_ARGS} --install-optional --install-qt5-deps \
 	&& ./debian-setup-master.sh ${COMMON_APT_GET_ARGS} --install-all \
 	clang-$CLANG_VERSION \
 	clang-tidy-$CLANG_VERSION \
